@@ -1,0 +1,23 @@
+# Dependency folders
+node_modules/
+backend/vendor/
+frontend/node_modules/
+
+# Environments and secrets
+.env
+backend/.env
+frontend/.env
+*.key
+*.pem
+
+# IDEs & System files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Build outputs
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.vercel/
