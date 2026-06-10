@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db } from '../../../lib/db';
+import { db } from '../../../../lib/db';
 
 export const runtime = 'edge'; // Cloudflare Edge runtime compatible
 
@@ -15,8 +15,8 @@ async function getJson(req: NextRequest) {
 // --------------------------------------------------------------------
 // GET Route Handler
 // --------------------------------------------------------------------
-export async function GET(req: NextRequest, { params }: { params: { path?: string[] } }) {
-  const path = params.path || [];
+export async function GET(req: NextRequest, { params }: { params: Promise<{ path?: string[] }> }) {
+  const { path = [] } = await params;
   const route = path.join('/');
 
   // 1. Dashboard Metrics
@@ -185,8 +185,8 @@ export async function GET(req: NextRequest, { params }: { params: { path?: strin
 // --------------------------------------------------------------------
 // POST Route Handler
 // --------------------------------------------------------------------
-export async function POST(req: NextRequest, { params }: { params: { path?: string[] } }) {
-  const path = params.path || [];
+export async function POST(req: NextRequest, { params }: { params: Promise<{ path?: string[] }> }) {
+  const { path = [] } = await params;
   const route = path.join('/');
   const body = await getJson(req);
 
@@ -321,8 +321,8 @@ export async function POST(req: NextRequest, { params }: { params: { path?: stri
 // --------------------------------------------------------------------
 // PUT Route Handler
 // --------------------------------------------------------------------
-export async function PUT(req: NextRequest, { params }: { params: { path?: string[] } }) {
-  const path = params.path || [];
+export async function PUT(req: NextRequest, { params }: { params: Promise<{ path?: string[] }> }) {
+  const { path = [] } = await params;
   const body = await getJson(req);
 
   // Update Truck
@@ -354,8 +354,8 @@ export async function PUT(req: NextRequest, { params }: { params: { path?: strin
 // --------------------------------------------------------------------
 // DELETE Route Handler
 // --------------------------------------------------------------------
-export async function DELETE(req: NextRequest, { params }: { params: { path?: string[] } }) {
-  const path = params.path || [];
+export async function DELETE(req: NextRequest, { params }: { params: Promise<{ path?: string[] }> }) {
+  const { path = [] } = await params;
 
   // Delete Truck
   if (path[0] === 'trucks' && path[1]) {

@@ -62,8 +62,8 @@ export default function JobsPage() {
       });
 
       setJobs(processedJobs);
-      setTrucks(tRes.filter(t => t.status === 'active'));
-      setDrivers(dRes.filter(d => d.status === 'active'));
+      setTrucks(tRes.filter((t: any) => t.status === 'active'));
+      setDrivers(dRes.filter((d: any) => d.status === 'active'));
       
       if (tRes.length > 0) setTruckId(tRes[0].id);
       if (dRes.length > 0) setDriverId(dRes[0].id);

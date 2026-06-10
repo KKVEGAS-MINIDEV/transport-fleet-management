@@ -279,12 +279,12 @@ export const db = {
   // LINE Session Cache Simulation
   getLineState: (userId: string) => {
     const record = globalStore.lineStates?.[userId];
-    if (!record) return { state: 'idle', role: 'unknown' };
+    if (!record) return { state: 'idle', role: 'unknown', truckId: undefined };
     
     // Check expiration (ttl 1 hour)
     if (Date.now() > record.expiresAt) {
       delete globalStore.lineStates?.[userId];
-      return { state: 'idle', role: 'unknown' };
+      return { state: 'idle', role: 'unknown', truckId: undefined };
     }
     return record;
   },

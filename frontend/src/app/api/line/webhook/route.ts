@@ -404,7 +404,7 @@ export async function POST(req: NextRequest) {
           const messageId = message.id;
 
           // Find driver corresponding to this LINE user ID, or fallback
-          let driver = db.getDrivers().find(d => d.line_user_id === userId);
+          let driver: any = db.getDrivers().find(d => d.line_user_id === userId);
           if (!driver) {
             driver = db.addDriver({
               name: 'Driver LINE User',
@@ -423,7 +423,7 @@ export async function POST(req: NextRequest) {
             await replyMessage(replyToken, "📥 ได้รับภาพใบเสร็จแล้ว! กำลังวิเคราะห์ยอดและคัดแยกด้วย AI OCR...", channelAccessToken);
 
             // Simulate AI OCR
-            const ocrResult = await simulateOcr(messageId, 'receipt');
+            const ocrResult: any = await simulateOcr(messageId, 'receipt');
 
             // Save to expenses
             db.addFuelExpense({
@@ -450,7 +450,7 @@ export async function POST(req: NextRequest) {
             await replyMessage(replyToken, "📥 ได้รับรูปถ่ายเลขไมล์แล้ว! กำลังอ่านค่าตัวเลขด้วย AI...", channelAccessToken);
 
             // Simulate Odometer OCR
-            const ocrResult = await simulateOcr(messageId, 'odometer');
+            const ocrResult: any = await simulateOcr(messageId, 'odometer');
             const truck = db.getTruckById(activeTruckId);
 
             if (truck) {

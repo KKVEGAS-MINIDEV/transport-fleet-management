@@ -103,7 +103,7 @@ export const Api = {
   },
 
   // Dashboard Metrics
-  async getMetrics() {
+  async getMetrics(): Promise<any> {
     try {
       if (isMock()) {
         return {
@@ -200,7 +200,7 @@ export const Api = {
       return {
         ...truck,
         gpsDevice: { provider: 'tracksolid', device_imei: '860432049876541', status: 'active' },
-        alerts: mockAlerts.filter(a => a.truck_id === id || a.message.includes(truck?.plate_number || '---')),
+        alerts: mockAlerts.filter((a: any) => a.truck_id === id || a.message.includes(truck?.plate_number || '---')),
         jobs: mockJobs.filter(j => j.truck_id === id),
         fuelExpenses: mockExpenses.fuel.filter(f => f.truck_id === id),
         maintenanceExpenses: mockExpenses.maintenance.filter(m => m.truck_id === id)
